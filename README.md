@@ -4,9 +4,7 @@ Companion repository for the **[f01 — The Terminal](https://thecodingidiot.com
 
 ---
 
-## Follow my journey
-
-You are working through the implementation pages. Use the tester to verify your work after completing the challenges.
+## Run the tester
 
 ```bash
 git clone https://github.com/thecodingidiot-com/f01-the-terminal.git
@@ -14,21 +12,16 @@ cd f01-the-terminal
 bash test.sh
 ```
 
-The tester is stateful — it remembers which challenges you have passed. Run it after each implementation page and it will pick up where it left off. Use `bash test.sh --help` to see all options.
+The tester is stateful — it presents one challenge at a time, verifies your work, and advances on a pass. Run it after completing each challenge.
 
----
-
-## Follow your journey
-
-You built it independently. Run the tester to check your solution against the project brief:
-
-```bash
-git clone https://github.com/thecodingidiot-com/f01-the-terminal.git
-cd f01-the-terminal
-bash test.sh
+```text
+./test.sh                run (verify current challenge and advance on pass)
+./test.sh --solution N   print the solution for challenge N (1–11)
+./test.sh --reset        wipe all progress and start from challenge 1
+./test.sh --help         full usage and notes
 ```
 
-Each challenge maps to one deliverable from the project brief. The tester prints `PASS` or `FAIL` with a short explanation for each. If you want to see how a specific challenge is solved, run `bash test.sh --solution N` where N is the challenge number.
+`--solution N` can be piped to bash to apply the solution automatically. See `--help` for caveats on challenges 8 and 10.
 
 ---
 
