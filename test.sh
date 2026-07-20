@@ -12,7 +12,7 @@ STATE_FILE="$SCRATCH/.state"
 BG_PID_FILE="$SCRATCH/.bg-pid"
 
 cleanup_bg() {
-    [ -f "$BG_PID_FILE" ] && kill "$(cat "$BG_PID_FILE")" 2>/dev/null
+    [[ -f "$BG_PID_FILE" ]] && kill "$(cat "$BG_PID_FILE")" 2>/dev/null
 }
 trap cleanup_bg EXIT
 
@@ -21,7 +21,7 @@ C_GREEN='\033[0;32m'
 C_RED='\033[0;31m'
 C_RESET='\033[0m'
 
-if [ ! -t 1 ]; then
+if [[ ! -t 1 ]]; then
     C_GREEN=''
     C_RED=''
     C_RESET=''
@@ -150,7 +150,7 @@ TASK
             # Spawn background process only on first entry to this state
             # (avoid spawning multiple times if user retries after FAIL)
             local bg_pid
-            if [ ! -f "$BG_PID_FILE" ]; then
+            if [[ ! -f "$BG_PID_FILE" ]]; then
                 sleep 300 &
                 bg_pid=$!
                 echo "$bg_pid" > "$BG_PID_FILE"
@@ -195,7 +195,7 @@ verify() {
 
     case "$num" in
         1)
-            if [ -f "$SCRATCH/project/src/main.c" ]; then
+            if [[ -f "$SCRATCH/project/src/main.c" ]]; then
                 return 0
             else
                 FAIL_REASON="main.c not found in project/src/"
@@ -203,9 +203,9 @@ verify() {
             fi
             ;;
         2)
-            if [ -f "$SCRATCH/project/src/backup.txt.bak" ] && \
-               [ ! -f "$SCRATCH/project/src/original.txt" ] && \
-               [ ! -f "$SCRATCH/project/src/backup.txt" ]; then
+            if [[ -f "$SCRATCH/project/src/backup.txt.bak" ]] && \
+               [[ ! -f "$SCRATCH/project/src/original.txt" ]] && \
+               [[ ! -f "$SCRATCH/project/src/backup.txt" ]]; then
                 return 0
             else
                 FAIL_REASON="Expected: backup.txt.bak present, original.txt deleted, backup.txt absent"
@@ -213,7 +213,7 @@ verify() {
             fi
             ;;
         3)
-            if [ -x "$SCRATCH/greet.sh" ] && \
+            if [[ -x "$SCRATCH/greet.sh" ]] && \
                "$SCRATCH/greet.sh" 2>/dev/null | grep -q 'hello'; then
                 return 0
             else
@@ -222,7 +222,7 @@ verify() {
             fi
             ;;
         4)
-            if [ -f "$SCRATCH/errors.txt" ] && \
+            if [[ -f "$SCRATCH/errors.txt" ]] && \
                diff "$SCRATCH/errors.txt" <(grep 'ERROR' "$SCRATCH/logs/app.log") >/dev/null; then
                 return 0
             else
@@ -231,7 +231,7 @@ verify() {
             fi
             ;;
         5)
-            if [ -f "$SCRATCH/logfiles.txt" ] && \
+            if [[ -f "$SCRATCH/logfiles.txt" ]] && \
                diff "$SCRATCH/logfiles.txt" <(find "$SCRATCH" -name '*.log' | sort) >/dev/null; then
                 return 0
             else
@@ -240,7 +240,7 @@ verify() {
             fi
             ;;
         6)
-            if [ -f "$SCRATCH/unique-errors.txt" ] && \
+            if [[ -f "$SCRATCH/unique-errors.txt" ]] && \
                diff "$SCRATCH/unique-errors.txt" <(grep 'ERROR' "$SCRATCH/logs/app.log" | sort | uniq) >/dev/null; then
                 return 0
             else
@@ -258,7 +258,7 @@ verify() {
             fi
             ;;
         8)
-            if [ ! -f "$BG_PID_FILE" ]; then
+            if [[ ! -f "$BG_PID_FILE" ]]; then
                 FAIL_REASON=".bg-pid missing — run ./test.sh --reset"
                 return 1
             fi
@@ -449,7 +449,7 @@ fi
 
 # Handle --solution flag: show solution for a specific challenge
 if [[ "$1" = "--solution" ]]; then
-    if [[ -z "$2" ]] || ! [[ "$2" =~ ^[0-9]+$ ]] || [ "$2" -lt 1 ] || [ "$2" -gt 11 ]; then
+    if [[ -z "$2" ]] || ! [[ "$2" =~ ^[0-9]+$ ]] || [[ "$2" -lt 1 ]] || [[ "$2" -gt 11 ]]; then
         echo "Usage: ./test.sh --solution <N>  (where N is 1-11)"
         exit 1
     fi
@@ -459,7 +459,7 @@ fi
 
 # Handle --reset
 if [[ "$1" = "--reset" ]]; then
-    if [ -f "$BG_PID_FILE" ]; then
+    if [[ -f "$BG_PID_FILE" ]]; then
         kill "$(cat "$BG_PID_FILE")" 2>/dev/null
     fi
     rm -rf "$SCRATCH"
@@ -475,7 +475,7 @@ if [[ -n "$1" ]]; then
 fi
 
 # Fresh run: no SCRATCH directory
-if [ ! -d "$SCRATCH" ]; then
+if [[ ! -d "$SCRATCH" ]]; then
     setup_fixtures
     echo "1" > "$STATE_FILE"
     banner
@@ -487,14 +487,14 @@ if [ ! -d "$SCRATCH" ]; then
 fi
 
 # Subsequent run: read state, verify, advance or fail
-if [ ! -f "$STATE_FILE" ]; then
+if [[ ! -f "$STATE_FILE" ]]; then
     echo "Error: state file missing. Run ./test.sh --reset"
     exit 1
 fi
 
 CURRENT_STATE=$(cat "$STATE_FILE")
 if ! echo "$CURRENT_STATE" | grep -qE '^[0-9]+$' || \
-   [ "$CURRENT_STATE" -lt 1 ] || [ "$CURRENT_STATE" -gt 11 ]; then
+   [[ "$CURRENT_STATE" -lt 1 ]] || [[ "$CURRENT_STATE" -gt 11 ]]; then
     echo "Error: invalid state in $STATE_FILE (got: $CURRENT_STATE)"
     echo "Run: ./test.sh --reset"
     exit 1
@@ -508,7 +508,7 @@ if verify "$CURRENT_STATE"; then
     # PASS
     echo -e "${C_GREEN}✓ PASS${C_RESET}  [$CURRENT_STATE/11] $TITLE"
 
-    if [ "$CURRENT_STATE" -eq 11 ]; then
+    if [[ "$CURRENT_STATE" -eq 11 ]]; then
         # Final celebration
         celebrate
         rm -rf "$SCRATCH"
