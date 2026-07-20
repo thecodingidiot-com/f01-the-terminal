@@ -12,7 +12,7 @@ cd f01-the-terminal
 bash test.sh
 ```
 
-The tester is stateful — it presents one challenge at a time, verifies your work, and advances on a pass. Run it after completing each challenge.
+The tester is stateful — it presents one challenge at a time, verifies your work, and advances on a pass. On a fail it stops and prints the reason — fix the issue and run it again.
 
 ```text
 ./test.sh                run (verify current challenge and advance on pass)
@@ -38,6 +38,8 @@ The tester is stateful — it presents one challenge at a time, verifies your wo
 9. Export an environment variable from `~/.bashrc` and source it.
 10. Replace a word in a file using `vim` or `sed`.
 11. Install NetHack.
+
+The `~/.bashrc` challenge opens a subshell to verify the export. The background-process challenge verifies the PID is gone; the interactive `jobs`/`fg` flow is self-certified. The script cleans up its scratch directory on a completed run. No third-party test frameworks — pure Bash.
 
 ---
 
