@@ -11,11 +11,6 @@ SCRATCH="${XDG_RUNTIME_DIR:-/tmp}/f01-test-$(id -u)"
 STATE_FILE="$SCRATCH/.state"
 BG_PID_FILE="$SCRATCH/.bg-pid"
 
-cleanup_bg() {
-    [[ -f "$BG_PID_FILE" ]] && kill "$(cat "$BG_PID_FILE")" 2>/dev/null
-}
-trap cleanup_bg EXIT
-
 # Color codes (disabled if not a tty)
 C_GREEN='\033[0;32m'
 C_RED='\033[0;31m'
@@ -151,7 +146,7 @@ TASK
             # (avoid spawning multiple times if user retries after FAIL)
             local bg_pid
             if [[ ! -f "$BG_PID_FILE" ]]; then
-                sleep 300 &
+                sleep 3600 >/dev/null 2>&1 &
                 bg_pid=$!
                 echo "$bg_pid" > "$BG_PID_FILE"
             else
@@ -159,7 +154,7 @@ TASK
             fi
 
             cat <<TASK
-A background process is running with PID $bg_pid (will sleep for 5 minutes).
+A background process is running with PID $bg_pid (will sleep for an hour).
 Terminate it.
 TASK
             ;;
